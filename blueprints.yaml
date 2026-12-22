@@ -1,0 +1,85 @@
+name: SupaBird
+slug: supabird
+type: plugin
+version: 1.0.0
+description: "When you publish a blog page, save the post as a draft in SupaBird, or schedule it. Needs a SupaBird account (paid, with a free trial)."
+icon: paper-plane
+author:
+  name: SupaBird
+  url: https://supabird.io
+homepage: https://github.com/Farid18baku/grav-plugin-supabird
+keywords: supabird, social media, scheduling, drafts, publish, x, linkedin, threads, bluesky
+bugs: https://github.com/Farid18baku/grav-plugin-supabird/issues
+docs: https://github.com/Farid18baku/grav-plugin-supabird/blob/main/README.md
+license: MIT
+
+compatibility:
+  grav: ['1.7', '2.0']
+
+dependencies:
+  - { name: grav, version: '>=1.7.0' }
+
+form:
+  validation: strict
+  fields:
+    brand:
+      type: display
+      label: ''
+      markdown: true
+      content: |
+        <img src="data:image/png;base64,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" alt="SupaBird" width="64" height="64">
+
+
+
+        **SupaBird** is your social media growth agent. Publishing a blog page here saves the post to your SupaBird drafts, or schedules it. [supabird.io](https://supabird.io) · [Get your API key](https://x.supabird.io) (Profile → API & Apps). SupaBird is a paid tool with a free trial.
+    enabled:
+      type: toggle
+      label: PLUGIN_ADMIN.PLUGIN_STATUS
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool
+    api_key:
+      type: password
+      password_policy: false
+      label: PLUGIN_SUPABIRD.API_KEY
+      help: PLUGIN_SUPABIRD.API_KEY_HELP
+      description: PLUGIN_SUPABIRD.API_KEY_HELP
+      placeholder: sb_live_…
+      autocomplete: new-password
+    mode:
+      type: select
+      label: PLUGIN_SUPABIRD.MODE
+      description: PLUGIN_SUPABIRD.MODE_HELP
+      default: draft
+      options:
+        draft: PLUGIN_SUPABIRD.MODE_DRAFT
+        schedule: PLUGIN_SUPABIRD.MODE_SCHEDULE
+    sections:
+      type: array
+      label: PLUGIN_SUPABIRD.SECTIONS
+      description: PLUGIN_SUPABIRD.SECTIONS_HELP
+      value_only: true
+      placeholder_value: /blog
+    post_text:
+      type: textarea
+      label: PLUGIN_SUPABIRD.POST_TEXT
+      description: PLUGIN_SUPABIRD.POST_TEXT_HELP
+      rows: 4
+    networks:
+      type: checkboxes
+      label: PLUGIN_SUPABIRD.NETWORKS
+      description: PLUGIN_SUPABIRD.NETWORKS_HELP
+      use: keys
+      options:
+        x: X
+        linkedin: LinkedIn
+        threads: Threads
+        bluesky: Bluesky
+    social_set:
+      type: text
+      label: PLUGIN_SUPABIRD.SOCIAL_SET
+      description: PLUGIN_SUPABIRD.SOCIAL_SET_HELP

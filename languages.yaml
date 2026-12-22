@@ -1,0 +1,16 @@
+en:
+  PLUGIN_SUPABIRD:
+    API_KEY: API key
+    API_KEY_HELP: From SupaBird, Profile then API & Apps. Stored in user/config on this server and never shown to visitors. Empty it to disconnect.
+    MODE: When a blog page is published
+    MODE_HELP: Saving a draft publishes nothing. Scheduling posts it on your networks at the next free time in your SupaBird calendar.
+    MODE_DRAFT: Save a draft in SupaBird (default)
+    MODE_SCHEDULE: Schedule it in the next free slot
+    SECTIONS: Blog sections
+    SECTIONS_HELP: Only pages below these routes are sent, for example /blog. Leave the list empty to send every page.
+    POST_TEXT: Post text
+    POST_TEXT_HELP: "You can use {title}, {url} and {summary}."
+    NETWORKS: Networks
+    NETWORKS_HELP: Leave all unticked to use your SupaBird default.
+    SOCIAL_SET: Social set
+    SOCIAL_SET_HELP: Only needed if your account has several social sets. Its name or one of its handles.
