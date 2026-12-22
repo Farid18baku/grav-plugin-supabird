@@ -1,3 +1,10 @@
+# v1.0.1
+## 12/22/2026
+
+1. [](#bugfix)
+    * Two saves of the same page at the same moment send it once.
+    * Spaces or line breaks pasted with the API key are ignored.
+
 # v1.0.0
 ## 12/22/2026
 

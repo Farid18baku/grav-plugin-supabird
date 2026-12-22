@@ -102,6 +102,16 @@ class Publisher
         if ($own === false || !self::isPublished($header) || !self::inSections($page['route'], $sections)) {
             return null;
         }
+        $lock = $this->ledger->lock();
+        try {
+            return $this->send($page, $header, $own, $wasPublished);
+        } finally {
+            $this->ledger->unlock($lock);
+        }
+    }
+
+    private function send(array $page, array $header, $own, $wasPublished)
+    {
         $sent = $this->ledger->get($page['key']);
         if ($sent && (!empty($sent['ok']) || !empty($sent['unsure']))) {
             return null; // once per page; "unsure" = it may have arrived, and SupaBird can't spot a repeat

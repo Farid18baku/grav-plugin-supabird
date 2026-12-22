@@ -1,7 +1,7 @@
 name: SupaBird
 slug: supabird
 type: plugin
-version: 1.0.0
+version: 1.0.1
 description: "When you publish a blog page, save the post as a draft in SupaBird, or schedule it. Needs a SupaBird account (paid, with a free trial)."
 icon: paper-plane
 author:

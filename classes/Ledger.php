@@ -11,6 +11,33 @@ class Ledger
         $this->file = $file;
     }
 
+    /**
+     * Held from "was it sent?" to writing the answer down, so two saves at the same moment send once.
+     *
+     * @return resource|null pass it to unlock()
+     */
+    public function lock()
+    {
+        $dir = dirname($this->file);
+        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+            return null;
+        }
+        $handle = fopen($this->file . '.lock', 'c');
+        if ($handle) {
+            flock($handle, LOCK_EX);
+        }
+
+        return $handle ?: null;
+    }
+
+    public function unlock($handle)
+    {
+        if ($handle) {
+            flock($handle, LOCK_UN);
+            fclose($handle);
+        }
+    }
+
     public function all()
     {
         $data = is_file($this->file) ? json_decode((string) file_get_contents($this->file), true) : null;

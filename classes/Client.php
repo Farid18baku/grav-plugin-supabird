@@ -20,7 +20,7 @@ class Client
      */
     public function __construct($key, $base = null, $transport = null)
     {
-        $this->key = trim((string) $key);
+        $this->key = preg_replace('/[^\x21-\x7E]/', '', (string) $key); // no spaces or line breaks in a header
         $this->base = rtrim($base ?: self::BASE, '/');
         $this->transport = $transport ?: array($this, 'curl');
     }
@@ -101,7 +101,7 @@ class Client
         $response = curl_exec($curl);
         $status = $response === false ? 0 : (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
 
-        $notSent = array(CURLE_COULDNT_RESOLVE_HOST, CURLE_COULDNT_CONNECT, CURLE_SSL_CONNECT_ERROR);
+        $notSent = array(CURLE_COULDNT_RESOLVE_HOST, CURLE_COULDNT_CONNECT, CURLE_SSL_CONNECT_ERROR, 60); // 60: certificate not accepted
         if ($response === false) {
             return array(0, in_array(curl_errno($curl), $notSent, true) ? 'not_sent' : '');
         }
